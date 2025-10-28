@@ -1,0 +1,44 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+header {
+    background: linear-gradient(135deg, #007bff, #00b4d8);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+#formSimulador {
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.btn-success {
+    background-color: #198754;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+#listaReservas li {
+    background-color: #f9fafc;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+}
+
+footer {
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
