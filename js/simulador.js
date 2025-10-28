@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // --- Datos base ---
     const destinos = [
         { nombre: "Argentina", precio: 200 },
         { nombre: "Brasil", precio: 500 },
@@ -14,14 +13,12 @@ document.addEventListener("DOMContentLoaded", () => {
         { tipo: "Departamento", extra: 200 }
     ];
 
-    // --- Referencias DOM ---
     const destinoSelect = document.getElementById("destino");
     const alojamientoSelect = document.getElementById("alojamiento");
     const formSimulador = document.getElementById("formSimulador");
     const resultadoDiv = document.getElementById("resultado");
     const listaReservas = document.getElementById("listaReservas");
 
-    // --- Cargar opciones en los select ---
     destinos.forEach(dest => {
         const option = document.createElement("option");
         option.value = dest.nombre;
@@ -36,11 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
         alojamientoSelect.appendChild(option);
     });
 
-    // --- Recuperar reservas desde localStorage ---
     let reservas = JSON.parse(localStorage.getItem("reservas")) || [];
     mostrarReservas();
 
-    // --- Evento principal del formulario ---
     formSimulador.addEventListener("submit", (e) => {
         e.preventDefault();
 
@@ -56,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const total = (destinoElegido.precio + alojamientoElegido.extra) * dias * personas;
 
-        // --- Mostrar resultado ---
         resultadoDiv.innerHTML = `
             <div class="alert alert-info">
                 <h4>Resumen del viaje</h4>
@@ -69,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        // --- Confirmar reserva ---
         document.getElementById("confirmarReserva").addEventListener("click", () => {
             const nuevaReserva = {
                 destino: destinoElegido.nombre,
@@ -89,7 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // --- Función para mostrar reservas guardadas ---
     function mostrarReservas() {
         listaReservas.innerHTML = "";
 
@@ -112,7 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
             listaReservas.appendChild(li);
         });
 
-        // --- Eliminar reservas individuales ---
         document.querySelectorAll("#listaReservas button").forEach(btn => {
             btn.addEventListener("click", (e) => {
                 const i = e.target.dataset.index;
